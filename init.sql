@@ -1,0 +1,12 @@
+-- init.sql: criar banco e tabela
+CREATE DATABASE IF NOT EXISTS cadastro_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE cadastro_db;
+
+CREATE TABLE IF NOT EXISTS pessoas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(120) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  telefone VARCHAR(40) DEFAULT NULL,
+  data_nascimento DATE DEFAULT NULL,
+  criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
